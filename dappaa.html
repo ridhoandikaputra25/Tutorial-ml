@@ -1,0 +1,311 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Pro Guide - Rotasi & Mastery</title>
+    <style>
+        /* Import Font Futuristik */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0a0d18;
+            --bg-card: rgba(18, 24, 43, 0.85);
+            --gold-primary: #f0c265;
+            --gold-glow: #ffae00;
+            --blue-accent: #00d2ff;
+            --text-light: #e0e6ed;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #141c33 0%, #080a12 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, rgba(0,210,255,0.08) 0%, rgba(0,0,0,0) 100%);
+            border-bottom: 2px solid rgba(240, 194, 101, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--gold-primary);
+            text-shadow: 0 0 15px rgba(240, 194, 101, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--blue-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        /* Container & Grid Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Card Styling (MLBB UI Style) */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(240, 194, 101, 0.25);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 12px 35px rgba(240, 194, 101, 0.2);
+        }
+
+        .card h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--blue-accent);
+            font-size: 1.1rem;
+            margin: 15px 0 8px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+            color: var(--text-light);
+        }
+
+        li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+        }
+
+        /* Timeline Rotasi Section */
+        .full-width-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .full-width-card h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .time-box {
+            background: rgba(10, 13, 24, 0.7);
+            border-left: 4px solid var(--blue-accent);
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .time-box.mid { border-left-color: var(--gold-primary); }
+        .time-box.late { border-left-color: #ff4757; }
+
+        .time-box h4 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Badge highlight */
+        .badge {
+            background: rgba(240, 194, 101, 0.15);
+            color: var(--gold-primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MLBB PRO GAMER GUIDE</h1>
+        <p>Mastering Micro, Macro & Map Control Like a Pro</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Section 1: Mikro vs Makro -->
+        <div class="grid">
+            <div class="card">
+                <h2>⚔️ Penguasaan Mikro</h2>
+                <p>Mikro adalah skill **individu** dan mekanik teknis dalam mengendalikan hero yang kamu gunakan.</p>
+                
+                <h3>Elemen Utama Mikro:</h3>
+                <ul>
+                    <li><strong>Fast Hand & Combo:</strong> Eksekusi urutan skill tanpa jeda (contoh: Combo Gusion, Fanny, Chou).</li>
+                    <li><strong>Laning Phase:</strong> Cara *last-hit* minion, *zoning* musuh, dan *dodging* skill lawan.</li>
+                    <li><strong>Aiming Skill:</strong> Ketepatan mengarahkan skill manual (*non-auto aim*).</li>
+                    <li><strong>Positioning:</strong> Menjaga jarak aman saat perang, terutama untuk Role Gold Lane & Mid Lane.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🧠 Penguasaan Makro</h2>
+                <p>Makro adalah pemahaman **gameplay secara menyeluruh**, kesadaran peta (map awareness), dan pengambilan keputusan.</p>
+                
+                <h3>Elemen Utama Makro:</h3>
+                <ul>
+                    <li><strong>Map Awareness:</strong> Memprediksi posisi musuh walau tidak terlihat di mini-map (*bush checking*).</li>
+                    <li><strong>Objective Priority:</strong> Lebih mendahulukan Turret, Turtle, dan Lord daripada sekadar *kill*.</li>
+                    <li><strong>Resource Management:</strong> Memperhitungkan *cooldown* Spell/Ultimate musuh dan *Gold/EXP gap*.</li>
+                    <li><strong>Draft Pick & Itemization:</strong> Memilih counter hero serta item adaptif sesuai komposisi lawan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 2: Panduan Rotasi Tim -->
+        <div class="full-width-card">
+            <h2>⏱️ Panduan Rotasi Berdasarkan Waktu Game</h2>
+            <div class="timeline">
+                
+                <div class="time-box">
+                    <h4>1. Early Game <span class="badge">00:00 - 05:00</span></h4>
+                    <p><strong>Fokus:</strong> Laning, Buffing, & Turtle Pertama.</p>
+                    <ul>
+                        <li><strong>Mid & Roamer:</strong> Bersihkan minion wave pertama secepatnya, lalu langsung bantu Jungler mengambil Lithowanderer / Buff.</li>
+                        <li><strong>Jungler:</strong> Fokus amankan level 4 sebelum Turtle pertama muncul (menit 02:00).</li>
+                        <li><strong>Gold Lane:</strong> Bermain aman, prioritaskan *last hit* minion untuk pundi Gold maksimal.</li>
+                    </ul>
+                </div>
+
+                <div class="time-box mid">
+                    <h4>2. Mid Game <span class="badge">05:00 - 12:00</span></h4>
+                    <p><strong>Fokus:</strong> Push Turret Tier-1, Teamfight, & Map Control.</p>
+                    <ul>
+                        <li>Gunakan formula rotasi segitiga: <em>Mid Lane ➔ Side Lane ➔ Objective Turtle</em>.</li>
+                        <li>Gank jalur musuh yang paling rapuh atau hero lawan yang tidak memiliki battle spell (Flicker/Purify).</li>
+                        <li>Hancurkan Outer Turret musuh untuk mempersempit area aman (*area of control*) lawan.</li>
+                    </ul>
+                </div>
+
+                <div class="time-box late">
+                    <h4>3. Late Game <span class="badge">12:00+</span></h4>
+                    <p><strong>Fokus:</strong> Lord, Split Push, & High-Ground Defense/Offense.</p>
+                    <ul>
+                        <li><strong>Jangan berjalan sendirian!</strong> Satu orang terculik (*off-side*) bisa menyebabkan kekalahan instan.</li>
+                        <li>Paksa perang di area Lord Evolved untuk memancing musuh keluar dari basis.</li>
+                        <li>Pastikan jalur minion (*wave*) selalu terdorong maju sebelum memulai peperangan besar.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Section 3: Tips Pro Player -->
+        <div class="grid">
+            <div class="card">
+                <h2>🎯 Kunci Sukses Rotasi (3-Man Gank)</h2>
+                <ul>
+                    <li><strong>Roamer + Midlaner + Jungler</strong> adalah poros utama rotasi tim.</li>
+                    <li>Selalu bergerak melalui semak-semak (*bush*) untuk memberikan elemen kejutan (*surprise attack*).</li>
+                    <li>Gunakan komunikasi kuas (*ping*) atau Voice Chat untuk menyelaraskan momentum masuk.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🛡️ Prinsip Gold vs EXP Lane</h2>
+                <ul>
+                    <li><strong>Gold Lane:</strong> Investasi masa depan tim. Wajib dijaga oleh Roamer jika tertekan.</li>
+                    <li><strong>EXP Lane:</strong> Benteng pertahanan dan pembuka *map*. Harus mandiri (*solo*) dan siap *join fight* di Turtle.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mobile Legends Pro Guide - Designed for Competitive Gamers</p>
+    </footer>
+
+</body>
+</html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title></title>
+</head>
+<body>
+  <h1>
+    
+  </h1>
+</body>
+</html>
